@@ -1,0 +1,37 @@
+{
+  "name": "find-in-github",
+  "version": "0.1.0",
+  "private": true,
+  "description": "每日十荐 GitHub 优质项目 / skill / MCP —— 桌面侧栏小组件",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "icon": "python scripts/make-icon.py",
+    "sync": "node scripts/sync-board.mjs",
+    "collect": "node scripts/collect.mjs",
+    "collect:full": "node scripts/collect.mjs --full",
+    "package": "node scripts/package.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "electron": "electron .",
+    "start": "node scripts/sync-board.mjs && vite build && electron ."
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "marked": "^18.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron"
+    ]
+  }
+}
