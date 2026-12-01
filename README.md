@@ -6,6 +6,16 @@
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](package.json)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](https://github.com/Azhanchen/find-in-github)
 
+## 下载
+
+**[v0.1.0 · Windows x64 免安装版](https://github.com/Azhanchen/find-in-github/releases/download/v0.1.0/FindInGitHub-v0.1.0-win32-x64.zip)**（152 MB）
+
+解压到任意目录 → 双击 `FindInGitHub.exe`。无安装程序，不写注册表；首次启动会把数据种子放到 `%APPDATA%\find-in-github\data`，6 秒后自动补一轮采集。
+
+**不依赖 Python / Node** —— 采集器打包后用 exe 自己当 Node 运行。
+
+> 必须解压整个文件夹再运行，单独的 exe 缺 `resources/` 和 dll 起不来。
+
 **结论先说：有，而且不止一个，但要分三层取用。**
 
 1. **MCP 目录层** —— 几千个 MCP server 的机器可读索引（`punkpeye/awesome-mcp-servers` 5000+ 条、`chatmcp/mcpso` 是可 fork 的目录站源码）。
