@@ -2,6 +2,10 @@
 
 > 「每日推荐 10 个优质 skill / 项目 / MCP」桌面侧栏小组件 —— 数据源调研 + 已跑通的采集原型。
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
+[![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](package.json)
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](https://github.com/Azhanchen/find-in-github)
+
 **结论先说：有，而且不止一个，但要分三层取用。**
 
 1. **MCP 目录层** —— 几千个 MCP server 的机器可读索引（`punkpeye/awesome-mcp-servers` 5000+ 条、`chatmcp/mcpso` 是可 fork 的目录站源码）。
@@ -265,3 +269,11 @@ release/FindInGitHub-win32-x64/FindInGitHub.exe   ← 双击这个
 - **如果双击没反应**：检查系统里有没有 `ELECTRON_RUN_AS_NODE` 环境变量——它会让 Electron 退化成纯 Node 并静默退出（`FindInGitHub.exe --version` 若输出 `v24.x` 就是这个问题）。终端里 `set ELECTRON_RUN_AS_NODE=` 再启动即可。
 
 **还没做的**：开机自启的注册表校验、7 日 star velocity（需要 SQLite 采样）、自动更新（`autoUpdater` 走 GitHub Release）、全量翻译 16k 条（当前按"有星标或多次上榜"挑了 1,300+ 条，其余靠查询侧翻译兜底）。
+
+---
+
+## 许可证
+
+[MIT](LICENSE) © 2026 [Azhanchen](https://github.com/Azhanchen)
+
+采集的是 GitHub 的公开数据（trending 页面、公开仓库的 README 与元数据），遵守各来源仓库自身的协议；本项目只做聚合与排序，不镜像第三方内容。
