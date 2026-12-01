@@ -8,7 +8,7 @@
 
 ## 下载
 
-**[v0.1.0 · Windows x64 免安装版](https://github.com/Azhanchen/find-in-github/releases/download/v0.1.0/FindInGitHub-v0.1.0-win32-x64.zip)**（152 MB）
+**[v0.1.1 · Windows x64 免安装版](https://github.com/Azhanchen/find-in-github/releases/latest)**（152 MB）
 
 解压到任意目录 → 双击 `FindInGitHub.exe`。无安装程序，不写注册表；首次启动会把数据种子放到 `%APPDATA%\find-in-github\data`，6 秒后自动补一轮采集。
 
@@ -258,6 +258,7 @@ node scripts/package.mjs     # → release/FindInGitHub-win32-x64/FindInGitHub.e
 | **主题切换** | 亮色 / 暗色 / 跟随系统，顶栏 ◐/☀/☾ 一键切，状态落盘 | 颜色全走语义变量，换肤不动一行结构 |
 | **托盘常驻** | 置顶 / 自动缩回 / 开机自启 / 立即刷新 / 强制全量 | 右键菜单 |
 | **点卡片展开** | 点任意位置展开评分构成（结果页展开英文原文+topics），**不再是点一下就跳浏览器** | ↗ 按钮才打开网页 |
+| **一键复制 AI 指令** | 标题后的 ⧉ 按仓库类型生成安装指令（MCP / skill / 项目三种措辞），粘给 AI 即可 | 按钮 1.4 秒内变 ✓ |
 | **面板内看 README** | 抓 raw README（中文版优先），`marked` 渲染成可读排版，不跳浏览器 | 中文只占 1/8，所以配了「译」按钮 |
 | **README 逐段翻译** | 点「译」把正文段落翻成中文，双语对照，复用同一份翻译缓存 | 实测一篇 109 段 |
 | **术语保护** | 翻译前把 `MIT / Apache License 2.0 / npm / MCP` 等换成 `⟦n⟧` 占位符，译完还原 | 修掉了「MIT→麻省理工学院」 |
