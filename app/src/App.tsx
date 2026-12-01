@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ReadmeView from './ReadmeView'
+import { buildPrompt } from './prompt'
+import type { PromptInput } from './prompt'
 import type { Board, ModeKey, Prefs, ReadmeResult, RepoRow, ScoreParts, SearchHit, SectionKey, SortKey } from './types'
 
 const SORTS: { key: SortKey; label: string; hint: string }[] = [
@@ -271,6 +273,17 @@ export default function App() {
   const copy = (text: string) =>
     window.fig ? window.fig.copy(text) : navigator.clipboard?.writeText(text)
 
+  // 复制"给 AI 的安装指令"，按钮短暂变成 ✓ 表示已复制
+  const [copiedRepo, setCopiedRepo] = useState<string | null>(null)
+  const copyPrompt = useCallback(
+    (row: PromptInput) => {
+      copy(buildPrompt(row))
+      setCopiedRepo(row.repo)
+      window.setTimeout(() => setCopiedRepo((cur) => (cur === row.repo ? null : cur)), 1400)
+    },
+    [],
+  )
+
   const generated = board?.generated_at
     ? new Date(board.generated_at).toLocaleString('zh-CN', {
         month: '2-digit',
@@ -417,7 +430,15 @@ export default function App() {
                 </div>
               )}
               {hits?.map((h, i) => (
-                <Hit key={h.repo} hit={h} index={i + 1} onOpen={() => read(h.url)} onReadme={() => openReadme(h.repo)} />
+                <Hit
+                  key={h.repo}
+                  hit={h}
+                  index={i + 1}
+                  onOpen={() => read(h.url)}
+                  onReadme={() => openReadme(h.repo)}
+                  onCopyPrompt={() => copyPrompt(h)}
+                  copied={copiedRepo === h.repo}
+                />
               ))}
             </>
           ) : (
@@ -445,6 +466,8 @@ export default function App() {
                   onBrowser={() => open(r.url)}
                   onReadme={() => openReadme(r.repo)}
                   onCopy={() => copy(`git clone ${r.url}.git`)}
+                  onCopyPrompt={() => copyPrompt(r)}
+                  copied={copiedRepo === r.repo}
                 />
               ))}
             </>
@@ -477,11 +500,15 @@ function Hit({
   index,
   onOpen,
   onReadme,
+  onCopyPrompt,
+  copied,
 }: {
   hit: SearchHit
   index: number
   onOpen: () => void
   onReadme: () => void
+  onCopyPrompt: () => void
+  copied: boolean
 }) {
   const [open, setOpen] = useState(false)
   const [owner, name] = hit.repo.split('/')
@@ -494,6 +521,13 @@ function Hit({
         <button className="repo" onClick={toggle} title={`${hit.repo} · 点击展开详情`}>
           <span className="owner">{owner}/</span>
           <span className="name">{name}</span>
+        </button>
+        <button
+          className={copied ? 'copy-link done' : 'copy-link'}
+          onClick={onCopyPrompt}
+          title={copied ? '已复制，粘给 AI 即可' : '复制给 AI 的安装指令'}
+        >
+          {copied ? '✓' : '⧉'}
         </button>
         <button className="open-link" onClick={onOpen} title="在浏览器打开仓库">
           ↗
@@ -563,6 +597,8 @@ function Card({
   onBrowser,
   onReadme,
   onCopy,
+  onCopyPrompt,
+  copied,
 }: {
   row: RepoRow
   rank: number
@@ -575,6 +611,8 @@ function Card({
   onBrowser: () => void
   onReadme: () => void
   onCopy: () => void
+  onCopyPrompt: () => void
+  copied: boolean
 }) {
   const [owner, name] = row.repo.split('/')
   const hot = row.score >= 80
@@ -587,6 +625,13 @@ function Card({
         <button className="repo" onClick={onToggleScore} title={`${row.repo} · 点击展开详情`}>
           <span className="owner">{owner}/</span>
           <span className="name">{name}</span>
+        </button>
+        <button
+          className={copied ? 'copy-link done' : 'copy-link'}
+          onClick={onCopyPrompt}
+          title={copied ? '已复制，粘给 AI 即可' : '复制给 AI 的安装指令'}
+        >
+          {copied ? '✓' : '⧉'}
         </button>
         <button className="open-link" onClick={onOpen} title="在浏览器打开仓库">
           ↗

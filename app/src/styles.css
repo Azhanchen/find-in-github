@@ -515,6 +515,36 @@ body {
   color: var(--accent);
 }
 
+/* 复制给 AI 的安装指令 */
+.copy-link {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(var(--fg-rgb), 0.18);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.copy-link:hover {
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
+}
+
+.copy-link:active {
+  transform: scale(0.88);
+}
+
+.copy-link.done {
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .why {
   display: block;
   width: 100%;

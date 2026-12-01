@@ -38,6 +38,7 @@ const GAP = 8          // 与屏幕边缘留的空隙
 const SNAP = 28        // 吸附判定阈值（像素）
 const HOTKEY = 'Alt+Shift+G'
 const REFRESH_MINUTES = 30   // 定时刷新间隔
+const HOT_ZONE_PX = 6        // 右缘热区宽度
 
 /** 打包后数据写 userData，开发时用仓库里的 data/ */
 function dataDir() {
@@ -233,10 +234,12 @@ function collapse() {
   win.webContents.send('win:collapsed', true)      // 先让前端播 110ms 的滑出
   snapping = true
   setTimeout(() => {
-    if (win && !win.isDestroyed() && prefs.autoHide) win.hide()
+    if (!win || win.isDestroyed()) return
+    if (prefs.autoHide) win.hide()
     snapping = false
+    // 必须等真的隐藏之后再监听：否则第一拍会撞上"窗口还可见"→ 直接停表
+    startHotWatch()
   }, 110)
-  startHotWatch()
 }
 
 function expand() {
@@ -247,20 +250,34 @@ function expand() {
   if (prefs.alwaysOnTop) win.setAlwaysOnTop(true, 'floating')
 }
 
-/** 右缘热区：光标进入屏幕右侧 3px 就把面板放出来 */
+/**
+ * 热区唤出：光标贴到面板右缘（或屏幕右缘）就放出来。
+ *
+ * 两处修正：
+ *  ① 之前一进循环就 `if (isVisible) return stopHotWatch()`，而 collapse 时窗口还没隐藏，
+ *     第一拍必然命中 → 监听直接停掉，鼠标移到边上毫无反应（用户报的就是这个）。
+ *  ② 只认"屏幕右缘 3px"太窄，而且窗口被拖到别处时完全不匹配。现在按窗口右缘算，
+ *     垂直也要落在窗口高度范围内。
+ */
 let hotTimer = null
 function startHotWatch() {
   stopHotWatch()
   hotTimer = setInterval(() => {
     if (!win || win.isDestroyed()) return stopHotWatch()
-    if (win.isVisible()) return stopHotWatch()
+    if (win.isVisible()) return                     // 已经展开：这一拍跳过，但别停表
     const p = screen.getCursorScreenPoint()
+    const b = win.getBounds()
     const area = screen.getDisplayNearestPoint(p).workArea
-    if (p.x >= area.x + area.width - 3) {
+    const screenRight = area.x + area.width
+    const hotLeft = Math.min(b.x + b.width, screenRight) - HOT_ZONE_PX
+    const inX = p.x >= hotLeft && p.x <= screenRight
+    const inY = p.y >= b.y - 10 && p.y <= b.y + b.height + 10
+    if (inX && inY) {
+      bootLog(`hotzone hit (${p.x},${p.y})`)
       expand()
       win.focus()
     }
-  }, 110)
+  }, 100)
 }
 
 function stopHotWatch() {
